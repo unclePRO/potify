@@ -73,6 +73,32 @@ const usePlayerStore = create((set) => ({
         }
     }),
 
+    playPrev: () => set((state) => {
+        usePlayerStore.setState({ isPlaying: false });
+
+        const currQueue = state.queue;
+        const index = state.songIndex;
+        const newIndex = index - 1
+
+        if (newIndex >= 0) {
+            return {
+                currentSong: currQueue[newIndex],
+                songIndex: newIndex,
+                isPlaying: true,
+            }
+        }
+        return {
+            isPlaying: true
+        }
+    }),
+
+    setQueue: (songList) => set({
+        queue: songList,
+        songIndex: 0,
+        currentSong: songList[0],
+        isPlaying: true,
+    }),
+
     likedSongs: {},
     toggleLike: async (song) => {
         const res = await fetch('/api/like', {

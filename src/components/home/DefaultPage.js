@@ -26,7 +26,7 @@ const HomePage = () => {
     <div className='flex-1 h-full mt-5 ml-5 mr-5'>
       <div className='flex-col w-full h-1/3'>
         <Link href={"/liked"}>
-          <h1 className='font-sans antialiased text-xl font-bold tracking-wide'>Liked Songs</h1>
+          <h1 className='font-sans antialiased text-xl font-bold tracking-wide'>Liked Songs <span className="text-xl leading-none">→</span></h1>
         </Link>
 
         <div className='flex h-50 gap-4 overflow overflow-x-auto no-scrollbar'>

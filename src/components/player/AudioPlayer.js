@@ -12,7 +12,7 @@ const AudioPlayer = () => {
   const [duration, setDuration] = useState(0);
 
 
-  const { currentSong, isPlaying, playSong, togglePlay, likedSongs, toggleLike, playNext  } = usePlayerStore();
+  const { currentSong, isPlaying, playSong, togglePlay, likedSongs, toggleLike, playNext, playPrev  } = usePlayerStore();
 
   const [showAlert, setShowAlert] = useState(false);
 
@@ -84,16 +84,34 @@ const AudioPlayer = () => {
             <Image
               src={currentSong.coverArt || '/song-cover.png'}
               alt='song cover'
-              width={64}
-              height={64}
-              className='shrink-0 w-16 h-16 mr-4 rounded-md object-cover shadow-lg bg-potify-surface'
+              width={60}
+              height={60}
+              className='shrink-0 w-15 h-15 mr-4 rounded-md object-cover shadow-lg bg-potify-surface'
               onError={(e) => e.target.src = '/song-cover.png'}  
             />
             
             <div className='flex-1 min-w-0'>
-                <h2 className='truncate font-bold text-base'>{currentSong.title}</h2>
-                <p className='truncate text-xs'>{currentSong.artist}</p>
+                <h2 className='truncate font-bold text-[14px]'>{currentSong.title}</h2>
+                <p className='truncate text-[12px]'>{currentSong.artist}</p>
             </div>
+            <button onClick={() => handleLike(currentSong)} className='p-8 hover:opacity-100 opacity-80 hover:scale-110 transition-all duration-300 active:scale-95'>
+              { !likedSongs[currentSong.vidId] ?
+                <Image
+                  src={'/like-empty.png'}
+                  alt='not liked'
+                  width={18}
+                  height={18}
+                  className='h-auto'
+                  /> :
+                <Image
+                  src={'/like-full.png'}
+                  alt='not liked'
+                  width={18}
+                  height={18}
+                  className='h-auto'
+                  />
+              }
+            </button>
         </div>
 
         {/* MIDDLE PART */}
@@ -119,7 +137,7 @@ const AudioPlayer = () => {
                     height={15}
                     className='h-auto'/>
                   </button>
-                  <button className='opacity-70 hover:opacity-100 hover:scale-110 transition transform active:scale-95'>
+                  <button onClick={() => playPrev()} className='opacity-70 hover:opacity-100 hover:scale-110 transition transform active:scale-95'>
                     <Image
                     src='/prev-button.png'
                     alt="prev button"
@@ -146,10 +164,10 @@ const AudioPlayer = () => {
                     }
                     
                   </button>
-                  <button className='opacity-70 hover:opacity-100 hover:scale-110 transition transform active:scale-95'>
+                  <button onClick={playNext} className='opacity-70 hover:opacity-100 hover:scale-110 transition transform active:scale-95'>
                     <Image
                     src='/next-button.png'
-                    alt="prev button"
+                    alt="next button"
                     width={15}
                     height={15}
                     className='h-auto'/>

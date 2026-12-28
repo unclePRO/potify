@@ -216,8 +216,8 @@ const AudioPlayer = () => {
             </div>
 
             <div className='relative mt-3 flex w-full'>
-              <div className='absolute right-0 justify-start text-[10px]'>{formatTime(currentTime)}</div>
-              <div className='absolute left-0 justify-end text-[10px]'>{formatTime(duration)}</div>
+              <div className='absolute left-0 justify-start text-[10px]'>{formatTime(currentTime)}</div>
+              <div className='absolute right-0 justify-end text-[10px]'>{formatTime(duration)}</div>
             </div>
           </div>
 

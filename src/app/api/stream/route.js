@@ -51,7 +51,7 @@ export async function GET(req) {
     // play from ytdlp
     console.log(`Fetching ${videoId} live from YouTube`);
 
-    const ytDlpPath = path.join(process.cwd(), 'src', 'services', 'yt-dlp.exe');
+    const ytDlpPath = path.join(process.cwd(), 'bin', 'yt-dlp.exe');
     const ytDlpCommand = platform() === 'win32' ? ytDlpPath : 'yt-dlp';
 
     const ytdlp = spawn(ytDlpCommand, [

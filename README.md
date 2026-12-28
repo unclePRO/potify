@@ -44,7 +44,7 @@ potify/
 │   ├── services/           # Backend logic and wrappers
 │   └── store/              # Zustand global state (usePlayerStore)
 │
-├── yt-dlp.exe              # Audio extraction engine
+├── bin/yt-dlp.exe          # Audio extraction engine (Windows only, not in git)
 └── [Config Files]          # package.json, tailwind, next.config, etc.
 ```
 
@@ -54,7 +54,7 @@ potify/
 * Node.js
 * MongoDB instance (Local or Atlas)
 * Python (required for `yt-dlp`)
-* `yt-dlp` installed and added to your system's PATH
+* `yt-dlp`: on Linux/Mac install it and add it to your PATH, on Windows put `yt-dlp.exe` in a `bin` folder in the project root
 * Google Cloud Console account (for OAuth credentials)
 
 ### Setup Steps

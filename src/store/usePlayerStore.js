@@ -12,16 +12,35 @@ const usePlayerStore = create((set) => ({
         if (state.currentSong?.vidId === song.vidId) {
             return { isPlaying: true };
         }
-        const filteredQueue =  state.queue.filter((s) => s.vidId != song.vidId);
-        const newQueue = [...filteredQueue, song];
-        console.log(newQueue);
+
+        // already in queue: jump to it, dont move it
+        const oldIndex = state.queue.findIndex((s) => s.vidId === song.vidId);
+        if (oldIndex !== -1) {
+            return {
+                songIndex: oldIndex,
+                currentSong: state.queue[oldIndex],
+                isPlaying: true,
+            }
+        }
+
+        // new song: put it right after the current one, rest of the queue stays
+        let newIndex = state.songIndex + 1;
+        let newQueue = [
+            ...state.queue.slice(0, newIndex),
+            song,
+            ...state.queue.slice(newIndex),
+        ];
+
+        // max 500 songs, keep the last 100 played ones
         if (newQueue.length > 500) {
-            newQueue = newQueue.slice(-100); 
+            const start = Math.max(0, newIndex - 100);
+            newQueue = newQueue.slice(start, start + 500);
+            newIndex = newIndex - start;
         }
 
         return { 
             queue: newQueue, 
-            songIndex: newQueue.length - 1,
+            songIndex: newIndex,
             currentSong: song, 
             isPlaying: true 
         }
@@ -92,11 +111,16 @@ const usePlayerStore = create((set) => ({
         }
     }),
 
-    setQueue: (songList) => set({
-        queue: songList,
-        songIndex: 0,
-        currentSong: songList[0],
-        isPlaying: true,
+    // plays a whole list, starting from the song at index
+    setQueue: (songList, index = 0) => set(() => {
+        if (!songList[index]) return {};
+
+        return {
+            queue: songList,
+            songIndex: index,
+            currentSong: songList[index],
+            isPlaying: true,
+        }
     }),
 
     addToQueue: (song) => set((state) => {

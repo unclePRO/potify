@@ -16,7 +16,7 @@ const LikedPage = () => {
   return (
     <SongList
       listName="Liked Songs"
-      listAuthor={session.user.name}
+      listAuthor={session?.user?.name || ''}
       listCover="/song-cover.png"
       songsList={Object.values(likedSongs)}/>
   )

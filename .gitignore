@@ -4,6 +4,9 @@
 /songs_cache
 /audio_cache
 
+# yt-dlp.exe lives here, only on your own pc
+/bin
+
 # idea
 /.idea
 # dependencies

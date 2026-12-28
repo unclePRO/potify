@@ -6,7 +6,7 @@ import Image from 'next/image'
 import React from 'react'
 
 const SongList = ({ listName, listAuthor, listCover, songsList }) => {
-    const { playSong, likedSongs, toggleLike, addToQueue, setQueue } = usePlayerStore();
+    const { likedSongs, toggleLike, addToQueue, setQueue } = usePlayerStore();
     const { data: session } = useSession();
 
     const [showAlert, setShowAlert] = useState(false);
@@ -84,7 +84,7 @@ const SongList = ({ listName, listAuthor, listCover, songsList }) => {
                 return (
                     <div key={song.vidId} className='hover:border border-white/50 rounded-md group grid grid-cols-[minmax(0,0.5fr)_minmax(0,3fr)_minmax(0,1fr)_minmax(0,0.5fr)_] md:grid-cols-[70px_minmax(0,2fr)_minmax(0,2fr)_1fr_100px_50px] py-2'>
                         <div className='grid items-center'>
-                            <button onClick={() => playSong(song)} className='z-10 col-start-1 row-start-1 opacity-100 md:group-hover:opacity-100 md:opacity-0 hover:scale-110 transition-all duration-300 active:scale-95'>
+                            <button onClick={() => setQueue(songsList, index)} className='z-10 col-start-1 row-start-1 opacity-100 md:group-hover:opacity-100 md:opacity-0 hover:scale-110 transition-all duration-300 active:scale-95'>
                                 <Image
                                     src='/play-button.png'
                                     alt="prev button"

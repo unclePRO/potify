@@ -1,0 +1,6 @@
+# same line endings on windows and linux
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.exe binary

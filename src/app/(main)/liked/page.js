@@ -7,7 +7,7 @@ import { useSession } from 'next-auth/react';
 const LikedPage = () => {
   const { likedSongs, toggleLike, fetchSongs } = usePlayerStore();
 
-  const { status } = useSession();
+  const { data:session, status } = useSession();
 
   useEffect(() => {
     if (status === "authenticated") fetchSongs();
@@ -15,8 +15,8 @@ const LikedPage = () => {
 
   return (
     <SongList
-      listName="Liked Page"
-      listAuthor="Aviral"
+      listName="Liked Songs"
+      listAuthor={session.user.name}
       listCover="/song-cover.png"
       songsList={Object.values(likedSongs)}/>
   )

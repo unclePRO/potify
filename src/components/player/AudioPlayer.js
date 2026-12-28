@@ -15,6 +15,7 @@ const AudioPlayer = () => {
   const { currentSong, isPlaying, playSong, togglePlay, likedSongs, toggleLike, playNext, playPrev  } = usePlayerStore();
 
   const [showAlert, setShowAlert] = useState(false);
+  const [showSongPanel, setShowSongPanel] = useState(false);
 
   const audioRef = useRef(null);
   React.useEffect(() => {
@@ -128,7 +129,7 @@ const AudioPlayer = () => {
           <div className='flex w-full items-center justify-between gap-3 text-[10px] text-potify-muted'>
               <div className='justify-start text-[10px]'>{formatTime(currentTime)}</div>
 
-              <div className='flex gap-5'>
+                <div className='flex gap-5'>
                   <button className='opacity-70 hover:opacity-100 hover:scale-110 transition transform active:scale-95'>
                     <Image
                     src='/shuffle-button.png'
@@ -180,7 +181,7 @@ const AudioPlayer = () => {
                     height={15}
                     className='h-auto'/>
                   </button>
-                  </div>
+                </div>
               
               <div className='justify-end text-[10px]'>{formatTime(duration)}</div>
             </div>
@@ -194,6 +195,90 @@ const AudioPlayer = () => {
       
 
       {/* ###### MOBILE AUDIO PLAYER ###### */}
+      {showSongPanel && (
+        <div className='md:hidden fixed inset-0 z-50 w-full h-full bg-potify-surface'>
+          <div className='h-[50%] flex items-center justify-center'>
+            <Image
+              src={currentSong.coverArt}
+              alt='song cover'
+              width={360}
+              height={360}
+              className='h-90 w-90 p-2 object-cover rounded-[30]'/>
+          </div>
+          
+          <div className='h-[5%] p-10'>
+            <div className='w-full'>
+              <ProgressBar
+                PBcurrentTime={currentTime}
+                PBduration={duration}
+                onScrub={handleScrub}
+              />
+            </div>
+
+            <div className='relative mt-3 flex w-full'>
+              <div className='absolute right-0 justify-start text-[10px]'>{formatTime(currentTime)}</div>
+              <div className='absolute left-0 justify-end text-[10px]'>{formatTime(duration)}</div>
+            </div>
+          </div>
+
+          <div className='flex h-max w-max items-center justify-center gap-5 bg-blue-500'>
+            <button className='opacity-70 hover:opacity-100 hover:scale-110 transition transform active:scale-95'>
+              <Image
+              src='/shuffle-button.png'
+              alt="prev button"
+              width={15}
+              height={15}
+              className='h-auto'/>
+            </button>
+            <button onClick={() => playPrev()} className='opacity-70 hover:opacity-100 hover:scale-110 transition transform active:scale-95'>
+              <Image
+              src='/prev-button.png'
+              alt="prev button"
+              width={15}
+              height={15}
+              className='h-auto'/>
+            </button>
+
+            <button onClick={handleTogglePlay} className='opacity-70 hover:opacity-100 hover:scale-110 transition transform active:scale-95'>
+              {!isPlaying ?
+              <Image
+                src='/play-button.png'
+                alt="prev button"
+                width={15}
+                height={15}
+                className='h-auto'/> :
+                
+              <Image
+                src='/pause-button.png'
+                alt="pause button button"
+                width={15}
+                height={15}
+                className='h-auto'/>
+              }
+              
+            </button>
+            <button onClick={playNext} className='opacity-70 hover:opacity-100 hover:scale-110 transition transform active:scale-95'>
+              <Image
+              src='/next-button.png'
+              alt="next button"
+              width={15}
+              height={15}
+              className='h-auto'/>
+            </button>
+            <button className='opacity-70 hover:opacity-100 hover:scale-110 transition transform active:scale-95'>
+              <Image
+              src='/loop-button.png'
+              alt="prev button"
+              width={15}
+              height={15}
+              className='h-auto'/>
+            </button>
+          </div>
+
+          <div className='absolute bottom-0 h-[8%] w-full bg-red-500' onClick={() => setShowSongPanel(false)}>
+          </div>
+        </div>
+      )}
 
       <div className='flex md:hidden flex-col w-screen bg-potify-void'>
         <div className=''>
@@ -206,7 +291,11 @@ const AudioPlayer = () => {
 
         <div className='flex w-full h-16 justify-between'>
           {/* Cover and song details */}
-          <div className='flex w-3/4 items-center h-full pl-1 justify-start min-w-0'>
+          <div 
+            onClick={() => setShowSongPanel(true)} 
+            className='flex w-3/4 items-center h-full pl-1 justify-start min-w-0'
+            >
+
             <Image
               src={currentSong.coverArt || '/song-cover.png'}
               alt='song cover'

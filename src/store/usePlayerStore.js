@@ -99,6 +99,12 @@ const usePlayerStore = create((set) => ({
         isPlaying: true,
     }),
 
+    addToQueue: (song) => set((state) => {
+        const newQueue = [...state.queue, song];
+        return {
+            queue: newQueue,
+        }
+    }),
     likedSongs: {},
     toggleLike: async (song) => {
         const res = await fetch('/api/like', {

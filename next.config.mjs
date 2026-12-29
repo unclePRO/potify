@@ -4,6 +4,12 @@ const nextConfig = {
   allowedDevOrigins: ['unclepro.site', 'https://unclepro.site'],
   
   reactCompiler: true,
+  // next makes an AGENTS.md file for ai tools, we dont need it
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
+  serverExternalPackages: ['yt-search'], // dont bundle it, stops the url.parse() warning
   devIndicators: {
     position: "bottom-right",
   },

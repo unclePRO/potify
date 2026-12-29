@@ -1,14 +1,23 @@
 import SongList from '@/components/ui/SongList';
+import { checkUser } from '@/lib/checkUser';
+import { searchSongs } from '@/services/search';
 import React from 'react'
 
 const SearchPage = async ({ searchParams }) => {
   const params = await searchParams;
   const searchQuery = params.q;
 
-  const response = await fetch(`http://localhost:3000/api/search?q=${searchQuery}`);
-  const searchResults = await response.json();
+  const user = await checkUser();
+  if (!user) {
+    return <div className="p-4 text-gray-400">Log in to search songs.</div>;
+  }
 
-  if (!Array.isArray(searchResults)) {
+  const searchResults = await searchSongs(String(searchQuery || '')).catch((error) => {
+    console.error("Search page Error:", error);
+    return [];
+  });
+
+  if (searchResults.length === 0) {
     return <div className="p-4 text-gray-400">No songs found or search failed.</div>;
   }
 

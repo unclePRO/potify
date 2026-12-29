@@ -15,7 +15,7 @@ const Navbar = () => {
     if (searchQuery.trim() === '') return;
     
     const delayBounce = setTimeout(() => {
-      router.push(`/search?q=${searchQuery}`);
+      router.push(`/search?q=${encodeURIComponent(searchQuery)}`);
     }, 600);
 
     return () => clearTimeout(delayBounce);
@@ -66,7 +66,7 @@ const Navbar = () => {
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
                 if (searchQuery.trim() !== '') {
-                  router.push(`/search?q=${searchQuery}`);
+                  router.push(`/search?q=${encodeURIComponent(searchQuery)}`);
                 }
               }
             }}

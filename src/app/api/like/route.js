@@ -1,18 +1,17 @@
-import { getServerSession } from "next-auth";
 import clientPromise from "@/lib/mongodb";
-import { authOptions } from "@/lib/authOptions";
+import { checkUser } from "@/lib/checkUser";
 
 export async function POST(req) {
-    const session = await getServerSession(authOptions);
+    const user = await checkUser();
 
-    if (!session) {
+    if (!user) {
        return new Response(JSON.stringify({ error: "Unauthorized (/api/like)" }), { status: 401 });
     }
 
     const client = await clientPromise;
     
     const db = client.db("potify");
-    const userId = session.user.id;
+    const userId = user.id;
 
     const body = await req.json();
     const { vidId, title, artist, duration, coverArt } = body;
@@ -51,14 +50,14 @@ export async function POST(req) {
 
 
 export async function GET(req) {
-    const session = await getServerSession(authOptions);
-    if (!session) {
+    const user = await checkUser();
+    if (!user) {
        return new Response(JSON.stringify({ error: "Unauthorized (/api/like)" }), { status: 401 });
     }
 
     const client = await clientPromise;
     const db = client.db("potify");
-    const userId = session.user.id;
+    const userId = user.id;
 
     const likedSongs = await db.collection("liked_songs").findOne({ userId: userId });
 

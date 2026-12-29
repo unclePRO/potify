@@ -9,10 +9,10 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@auth/mongodb-adapter": "^3.11.2",
+    "@auth/mongodb-adapter": "^3.11.3",
     "mongodb": "^6.14.2",
-    "next": "16.2.6",
-    "next-auth": "^4.24.14",
+    "next": "^16.5.3",
+    "next-auth": "^4.24.15",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "yt-search": "^2.13.1",
@@ -22,7 +22,7 @@
     "@tailwindcss/postcss": "^4",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
-    "eslint-config-next": "16.2.6",
+    "eslint-config-next": "^16.5.3",
     "tailwindcss": "^4"
   }
 }

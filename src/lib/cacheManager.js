@@ -16,7 +16,11 @@ export async function enforceCacheLimit() {
     try {
         isCleaning = true;
         
-        const files = fs.readdirSync(cacheDir).map(filename => {
+        // .part files are songs still downloading, dont touch them for an hour
+        const isDownloading = (filename) => filename.endsWith('.part')
+            && Date.now() - fs.statSync(path.join(cacheDir, filename)).mtimeMs < 60 * 60 * 1000;
+
+        const files = fs.readdirSync(cacheDir).filter(filename => !isDownloading(filename)).map(filename => {
             const filePath = path.join(cacheDir, filename);
             const stats = fs.statSync(filePath);
             return {

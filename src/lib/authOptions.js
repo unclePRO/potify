@@ -1,6 +1,7 @@
 import GoogleProvider from "next-auth/providers/google";
 import { MongoDBAdapter } from "@auth/mongodb-adapter";
 import clientPromise from "@/lib/mongodb";
+import { isAllowedEmail } from "@/lib/allowedEmails";
 
 export const authOptions = {
   providers: [
@@ -14,6 +15,9 @@ export const authOptions = {
     strategy: "jwt",
   },
   callbacks: {
+    async signIn({ user }) {
+      return isAllowedEmail(user?.email);
+    },
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id || user._id?.toString(); 

@@ -74,6 +74,7 @@ potify/
    GOOGLE_CLIENT_SECRET=your_google_oauth_client_secret
    NEXTAUTH_SECRET=your_generated_nextauth_secret
    NEXTAUTH_URL=http://localhost:3000
+   ALLOWED_EMAILS=you@gmail.com,friend@gmail.com
    ```
 4. Start the dev server:
    ```bash

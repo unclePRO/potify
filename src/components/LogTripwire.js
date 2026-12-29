@@ -1,11 +1,15 @@
 'use client';
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { useSession } from 'next-auth/react';
 
 export default function LogTripwire() {
     const pathname = usePathname();
+    const { status } = useSession();
 
     useEffect(() => {
+        if (status !== 'authenticated') return;
+
         const sendLog = async () => {
             try {
                 await fetch('/api/logger', {
@@ -23,7 +27,7 @@ export default function LogTripwire() {
         };
 
         sendLog();
-    }, [pathname]);
+    }, [pathname, status]);
 
     return null;
 }

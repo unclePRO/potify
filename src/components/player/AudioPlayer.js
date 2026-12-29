@@ -14,7 +14,7 @@ const AudioPlayer = () => {
 
   const { currentSong, isPlaying, playSong, togglePlay, likedSongs, toggleLike, playNext, playPrev  } = usePlayerStore();
 
-  const [showAlert, setShowAlert] = useState(false);
+  const [alertText, setAlertText] = useState('');
   const [showSongPanel, setShowSongPanel] = useState(false);
 
   const audioRef = useRef(null);
@@ -22,6 +22,7 @@ const AudioPlayer = () => {
     if (!audioRef.current) return;
 
     if (isPlaying) {
+      if (audioRef.current.error) audioRef.current.load(); // try again after a failed song
       audioRef.current.play().catch(() => {
       });
     } else {
@@ -50,10 +51,20 @@ const AudioPlayer = () => {
     togglePlay(); 
   };
 
+  const showAlert = (text) => {
+    setAlertText(text);
+    setTimeout(() => setAlertText(''), 3000);
+  };
+
+  // song could not load, so stop instead of showing "playing" with no sound
+  const handleError = () => {
+    usePlayerStore.setState({ isPlaying: false });
+    showAlert(session ? "Couldn't play this song. Press play to try again." : 'You must be logged in to play songs.');
+  };
+
   const handleLike = async(song) => {
     if (!session) {
-      setShowAlert(true);
-      setTimeout(() => setShowAlert(false), 3000);
+      showAlert('You must be logged in to save tracks.');
       return;
     }
 
@@ -66,14 +77,16 @@ const AudioPlayer = () => {
       <audio 
         ref={audioRef} 
         src={`/api/stream?id=${currentSong.vidId}`}
+        onError={handleError}
+        onLoadStart={() => { setCurrentTime(0); setDuration(0); }}
         onEnded={() => playNext()}
         onTimeUpdate={() => setCurrentTime(audioRef.current.currentTime)}
         onLoadedMetadata={() => setDuration(audioRef.current.duration)}
       />
 
-       {showAlert && (
+       {alertText && (
           <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-6 py-3 bg-black/60 backdrop-blur-md border border-red-500/50 bg-red-300 text-black rounded-full shadow-lg transition-all duration-300">
-            <p className="text-sm font-medium tracking-wide">You must be logged in to save tracks.</p>
+            <p className="text-sm font-medium tracking-wide">{alertText}</p>
           </div>
         )}
       

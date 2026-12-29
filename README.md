@@ -1,89 +1,55 @@
-# Potify ![Status](https://img.shields.io/badge/Status-WIP-orange)
+<div align="center">
 
-**Live Demo:** [potify.unclepro.site](https://potify.unclepro.site)
+<img alt="Potify" src="docs/images/banner.png" width="100%">
 
-A custom-built music streaming app. It uses `yt-dlp` to grab high-quality audio and stream it straight to your browser. No middleman compression, no massive server storage—just a smooth, fast web player that keeps the music going while you click around the site.
+<br>
 
-## What's Working Right Now
-* **Direct Streaming:** Plays raw audio directly to the client. 
-* **Global Player:** The music doesn't stop or reload when you switch pages.
-* **Google Login:** Secure sign-in using NextAuth.
-* **Your Library:** A "Liked Songs" system that saves to a MongoDB database.
-* **Snappy UI:** We use Zustand for state management so things like the "Like" button update instantly on your screen without waiting for the database to catch up.
-* **Flexible Components:** The UI is built to handle song data whether it comes from an external search API or our own database.
+**Your own music player, on your own laptop.**
 
-## What's Coming Next
-* Custom playlists and queues.
-* Shuffle and repeat controls.
-* Lyrics integration.
+<img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-22120A?style=flat-square&logo=nextdotjs&logoColor=white">
+<img alt="Linux and Windows" src="https://img.shields.io/badge/runs%20on-Linux%20%7C%20Windows-84462D?style=flat-square">
+<img alt="Status: work in progress" src="https://img.shields.io/badge/status-work%20in%20progress-D0103A?style=flat-square&labelColor=22120A">
 
-## Built With
-* **Frontend:** Next.js (App Router), React, Tailwind CSS
-* **Backend:** Next.js API Routes, Node.js, NextAuth.js
-* **Database:** MongoDB
-* **State Management:** Zustand
-* **Audio Engine:** `yt-dlp`
+</div>
 
-## Project Structure
-Organized to keep the API routes secure and the React components easy to reuse.
+<br>
 
-```text
-potify/
-├── src/
-│   ├── app/                # Next.js App Router (Pages & API routes)
-│   │   ├── (main)/         # Core UI pages (Search, Liked, Playlists)
-│   │   └── api/            # Backend endpoints (Auth, MongoDB, yt-dlp proxy)
-│   │
-│   ├── components/         # React UI building blocks
-│   │   ├── layout/         # Sidebar, Navbar, Lyrics panel
-│   │   ├── player/         # Audio controls, volume, progress bar
-│   │   └── ui/             # Reusable cards, buttons, and lists
-│   │
-│   ├── lib/                # Shared utilities and MongoDB connection
-│   ├── models/             # Database schemas
-│   ├── services/           # Backend logic and wrappers
-│   └── store/              # Zustand global state (usePlayerStore)
-│
-├── bin/yt-dlp.exe          # Audio extraction engine (Windows only, not in git)
-└── [Config Files]          # package.json, tailwind, next.config, etc.
+Potify is a self-hosted music player that works in the browser. Search for a song, play it, and it stays saved on your disk, so the next play is instant.
+
+## What you get
+
+- Search and play, with seeking even while a song is still downloading
+- Every song you play is saved on disk, up to a size you choose
+- A queue, and music that keeps playing while you move around the app
+- Liked songs, saved to your account
+- Google login, only for the emails you allow
+
+Playlists, lyrics and a new design are on the way. See the [roadmap](docs/roadmap.md).
+
+## Run it
+
+You need Node.js, MongoDB and [yt-dlp](https://github.com/yt-dlp/yt-dlp).
+
+```bash
+git clone https://github.com/unclepro/potify.git
+cd potify
+npm install
+npm run dev
 ```
 
-## How to Run It Locally
+It needs a few keys in `.env.local` first. The [setup guide](docs/setup.md) has every step.
 
-### Prerequisites
-* Node.js
-* MongoDB instance (Local or Atlas)
-* Python (required for `yt-dlp`)
-* `yt-dlp`: on Linux/Mac install it and add it to your PATH, on Windows put `yt-dlp.exe` in a `bin` folder in the project root
-* Google Cloud Console account (for OAuth credentials)
+## Documentation
 
-### Setup Steps
-1. Clone the repo:
-   ```bash
-   git clone [https://github.com/unclepro/potify.git](https://github.com/unclepro/potify.git)
-   cd potify
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Create a `.env.local` file in the root directory and add your keys:
-   ```env
-   MONGODB_URI=your_mongodb_connection_string
-   GOOGLE_CLIENT_ID=your_google_oauth_client_id
-   GOOGLE_CLIENT_SECRET=your_google_oauth_client_secret
-   NEXTAUTH_SECRET=your_generated_nextauth_secret
-   NEXTAUTH_URL=http://localhost:3000
-   ALLOWED_EMAILS=you@gmail.com,friend@gmail.com
-   ```
-4. Start the dev server:
-   ```bash
-   npm run dev
-   ```
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+| | |
+| --- | --- |
+| [Setup](docs/setup.md) | Requirements, keys, Linux and Windows, updating |
+| [How it works](docs/how-it-works.md) | Playing, saving, login, and where the code is |
+| [Help](docs/troubleshooting.md) | Problems and fixes |
+| [Roadmap](docs/roadmap.md) | What is done and what comes next |
 
-## Author
-**Aviral (unclePRO)**
+## Good to know
 
----
-*Note: This project is currently a Work in Progress.*
+Potify is a personal project for learning, meant for you and a few friends. It is not connected to Spotify or YouTube. Respect the terms of the sites you use and the artists you listen to.
+
+Made by [unclePRO](https://github.com/unclepro). Built with [Next.js](https://nextjs.org) and [yt-dlp](https://github.com/yt-dlp/yt-dlp).

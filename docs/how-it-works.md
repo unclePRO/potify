@@ -52,7 +52,7 @@ Results come from YouTube through `yt-search`. Videos over 20 minutes, karaoke, 
 
 ## Login
 
-Google login through NextAuth. The email has to be in `ALLOWED_EMAILS`, and the server checks it again on every request. Liked songs are in MongoDB, in the `liked_songs` collection.
+Google login through NextAuth. The email has to be in `ALLOWED_EMAILS`, and the server checks it again on every request. With `GUESTS_CAN_PLAY=true`, searching and playing skip this check. Liked songs are in MongoDB, in the `liked_songs` collection.
 
 ## The player bar
 

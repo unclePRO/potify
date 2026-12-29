@@ -4,10 +4,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { signIn, signOut, useSession } from "next-auth/react";
 import usePlayerStore from '@/store/usePlayerStore';
+import { useCanPlay } from '../AuthProvider';
 import SearchBox from '../ui/SearchBox';
 
 const Navbar = () => {
   const { data: session } = useSession();
+  const canPlay = useCanPlay();
   const [menuOpen, setMenuOpen] = useState(false);
   const setPanelOpen = usePlayerStore((state) => state.setPanelOpen);
 
@@ -23,7 +25,7 @@ const Navbar = () => {
         </Link>
 
         {/* SEARCH, on phone its on the search page */}
-        {session && (
+        {canPlay && (
           <Suspense>
             <SearchBox className='hidden md:block w-full max-w-130'/>
           </Suspense>

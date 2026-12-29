@@ -1,6 +1,6 @@
 import fs from 'fs';
 import { Readable } from 'stream';
-import { checkUser } from '@/lib/checkUser';
+import { canPlay } from '@/lib/checkUser';
 import { isValidVidId, getSavedSong, downloadSong, waitForStart, readWhileDownloading } from '@/services/ytdlp';
 
 // "bytes=100-200" -> { start, end }, null if there is no range, false if its not possible
@@ -49,8 +49,7 @@ function toWebStream(req, stream) {
 }
 
 export async function GET(req) {
-    const user = await checkUser();
-    if (!user) return Response.json({ error: 'You must be logged in to play songs' }, { status: 401 });
+    if (!(await canPlay())) return Response.json({ error: 'You must be logged in to play songs' }, { status: 401 });
 
     const { searchParams } = new URL(req.url);
     const vidId = searchParams.get('id');

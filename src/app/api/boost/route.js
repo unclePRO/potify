@@ -1,11 +1,10 @@
-import { checkUser } from '@/lib/checkUser';
+import { canPlay } from '@/lib/checkUser';
 import { getBoost } from '@/services/loudness';
 import { isValidVidId, getSavedSong, waitForSave } from '@/services/ytdlp';
 
 // how much louder a quiet song should be
 export async function GET(req) {
-    const user = await checkUser();
-    if (!user) return Response.json({ error: 'You must be logged in' }, { status: 401 });
+    if (!(await canPlay())) return Response.json({ error: 'You must be logged in' }, { status: 401 });
 
     const { searchParams } = new URL(req.url);
     const vidId = searchParams.get('id');

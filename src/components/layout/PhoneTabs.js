@@ -2,7 +2,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation';
-import { useSession } from 'next-auth/react'
+import { useCanPlay } from '../AuthProvider';
 import Icon from '../ui/Icon';
 
 const tabs = [
@@ -12,10 +12,10 @@ const tabs = [
 ]
 
 const PhoneTabs = () => {
-  const { data: session } = useSession();
+  const canPlay = useCanPlay();
   const pathname = usePathname();
 
-  if (!session) return null;
+  if (!canPlay) return null;
 
   return (
     <nav aria-label='Main' className='md:hidden shrink-0 grid grid-cols-3 pb-[env(safe-area-inset-bottom)]'>

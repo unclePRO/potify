@@ -1,6 +1,7 @@
 'use client'
 import React from 'react'
 import { signIn } from 'next-auth/react';
+import { useCanPlay } from '../AuthProvider';
 import SongCard from '../ui/SongCard';
 
 export const favoriteSongs = [
@@ -43,10 +44,16 @@ export const favoriteSongs = [
 ];
 
 const LandingPage = () => {
+    const canPlay = useCanPlay();
+
     return (
         <div className='px-4 pt-6 pb-8 md:px-7 md:pt-12'>
             <h1 className='max-w-xl font-title font-extrabold text-4xl md:text-6xl text-balance'>Your own music player</h1>
-            <p className='mt-4 max-w-md md:text-lg text-potify-muted'>Search, play and keep the songs you like. Potify is still being built, so only invited people can log in.</p>
+            <p className='mt-4 max-w-md md:text-lg text-potify-muted'>
+                {canPlay
+                    ? 'Search and play, no account needed. Potify is still being built, so only invited people can log in and save songs.'
+                    : 'Search, play and keep the songs you like. Potify is still being built, so only invited people can log in.'}
+            </p>
             <button onClick={() => signIn('google')} className='mt-6 h-12 px-7 rounded-lg bg-potify-crimson text-white font-title font-bold text-[17px] transition hover:brightness-110'>
                 Log in with Google
             </button>

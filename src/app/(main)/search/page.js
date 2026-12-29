@@ -2,7 +2,7 @@ import React, { Suspense } from 'react'
 import SearchBox from '@/components/ui/SearchBox';
 import SongList from '@/components/ui/SongList';
 import SongListLoading from '@/components/ui/SongListLoading';
-import { checkUser } from '@/lib/checkUser';
+import { canPlay } from '@/lib/checkUser';
 import { searchSongs } from '@/services/search';
 import { getSavedSong } from '@/services/ytdlp';
 
@@ -27,8 +27,7 @@ const SearchPage = async ({ searchParams }) => {
   const { q } = await searchParams;
   const query = String(q || '').trim();
 
-  const user = await checkUser();
-  if (!user) return <Text>Log in to search songs.</Text>
+  if (!(await canPlay())) return <Text>Log in to search songs.</Text>
 
   return (
     <div>

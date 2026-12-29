@@ -8,3 +8,12 @@ export async function checkUser() {
     if (!isAllowedEmail(session?.user?.email)) return null;
     return session.user;
 }
+
+// GUESTS_CAN_PLAY=true in .env.local lets everyone search and play without login
+export function guestsCanPlay() {
+    return process.env.GUESTS_CAN_PLAY?.trim().toLowerCase() === 'true';
+}
+
+export async function canPlay() {
+    return guestsCanPlay() || !!(await checkUser());
+}

@@ -1,7 +1,12 @@
+import os from 'os';
+
+// this pc's own addresses, so npm run dev also works from a phone on the same wifi
+const myAddresses = Object.values(os.networkInterfaces()).flat().map((network) => network.address);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Allows Next.js HMR (Live Reloading) to pass through the Cloudflare Tunnel
-  allowedDevOrigins: ['unclepro.site', 'https://unclepro.site'],
+  allowedDevOrigins: ['unclepro.site', '*.unclepro.site', ...myAddresses],
   
   reactCompiler: true,
   // next makes an AGENTS.md file for ai tools, we dont need it

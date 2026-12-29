@@ -11,6 +11,7 @@ import Settings from "@/components/Settings"
 import Toast from "@/components/ui/Toast"
 import { getServerSession } from "next-auth"
 import { authOptions } from "@/lib/authOptions"
+import { guestsCanPlay } from "@/lib/checkUser"
 
 // fonts are in the project, so nothing loads from google
 const figtree = localFont({ src: './fonts/figtree.woff2', variable: '--font-figtree', weight: '300 900' });
@@ -31,7 +32,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en" className={`${figtree.variable} ${gabarito.variable}`}>
       <body className="h-dvh flex flex-col overflow-hidden bg-potify-void text-potify-text font-sans">
-        <AuthProvider session={session}>
+        <AuthProvider session={session} guestsCanPlay={guestsCanPlay()}>
           <LogTripwire/>
           <Settings/>
           <Toast/>

@@ -56,6 +56,7 @@ ALLOWED_EMAILS=you@gmail.com
 | --- | --- |
 | `NEXTAUTH_SECRET` | Make one with `openssl rand -base64 32` |
 | `ALLOWED_EMAILS` | Who can log in. Without it, nobody can |
+| `GUESTS_CAN_PLAY` | Optional. `true` lets everyone search and play without a login |
 | `MAX_CACHE_GB` | Optional. Space for saved songs, 50 if you leave it out |
 
 In the Google Cloud Console, add this redirect address to your OAuth client:
@@ -73,6 +74,8 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000) and log in.
 
+To try it on a phone on the same wifi, open the `Network` address that the terminal shows. Google login does not work on that address, so set `GUESTS_CAN_PLAY=true` first.
+
 For daily use, the built version is faster:
 
 ```bash
@@ -88,7 +91,7 @@ Only the emails in `ALLOWED_EMAILS`. Separate them with commas and restart the a
 ALLOWED_EMAILS=you@gmail.com,friend@gmail.com
 ```
 
-Searching and playing need a login, so nobody else can use your computer to download songs.
+Searching and playing need a login, so nobody else can use your computer to download songs. With `GUESTS_CAN_PLAY=true` they work without one, and only liked songs need a login. Keep it off when Potify is open to the internet: anyone could start downloads, and YouTube can block your connection for that.
 
 ## Updating
 

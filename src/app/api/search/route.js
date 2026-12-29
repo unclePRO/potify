@@ -1,9 +1,8 @@
-import { checkUser } from '@/lib/checkUser';
+import { canPlay } from '@/lib/checkUser';
 import { searchSongs } from '@/services/search';
 
 export async function GET(req) {
-    const user = await checkUser();
-    if (!user) return Response.json({ error: 'You must be logged in to search' }, { status: 401 });
+    if (!(await canPlay())) return Response.json({ error: 'You must be logged in to search' }, { status: 401 });
 
     const { searchParams } = new URL(req.url);
     const songName = searchParams.get('q');

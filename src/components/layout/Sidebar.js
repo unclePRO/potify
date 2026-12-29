@@ -2,9 +2,9 @@
 import React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation';
-import { useSession } from 'next-auth/react'
 import usePlayerStore from '@/store/usePlayerStore';
 import useSettingsStore from '@/store/useSettingsStore';
+import { useCanPlay } from '../AuthProvider';
 import Icon from '../ui/Icon';
 
 const links = [
@@ -15,12 +15,12 @@ const links = [
 const row = 'h-11.5 px-3 flex items-center gap-3.5 rounded-lg font-semibold whitespace-nowrap transition';
 
 const Sidebar = () => {
-  const { data: session } = useSession();
+  const canPlay = useCanPlay();
   const pathname = usePathname();
   const { sidebarOpen, toggleSidebar } = useSettingsStore();
   const setPanelOpen = usePlayerStore((state) => state.setPanelOpen);
 
-  if (!session) return null;
+  if (!canPlay) return null;
 
   const label = sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar';
 

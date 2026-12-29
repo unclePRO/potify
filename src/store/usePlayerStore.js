@@ -1,10 +1,24 @@
 import { create } from 'zustand';
 
-const usePlayerStore = create((set) => ({
+let messageTimer;
+
+const usePlayerStore = create((set, get) => ({
     currentSong: null,
     songIndex: -1,
     isPlaying: false,
     queue: [],
+
+    // big now playing view
+    panelOpen: false,
+    setPanelOpen: (panelOpen) => set({ panelOpen }),
+
+    // small message on top of the screen
+    message: '',
+    showMessage: (message) => {
+        clearTimeout(messageTimer);
+        set({ message });
+        messageTimer = setTimeout(() => set({ message: '' }), 3000);
+    },
 
     togglePlay: () => set((state) => ({ isPlaying: !state.isPlaying})),
 
@@ -129,7 +143,24 @@ const usePlayerStore = create((set) => ({
             queue: newQueue,
         }
     }),
+
+    playFromQueue: (index) => set((state) => {
+        if (!state.queue[index]) return {};
+        return {
+            songIndex: index,
+            currentSong: state.queue[index],
+            isPlaying: true,
+        }
+    }),
+
+    // only for songs after the current one
+    removeFromQueue: (index) => set((state) => {
+        if (index <= state.songIndex) return {};
+        return { queue: state.queue.filter((song, i) => i !== index) }
+    }),
+
     likedSongs: {},
+    likesLoaded: false,
     toggleLike: async (song) => {
         const res = await fetch('/api/like', {
             method: 'POST',
@@ -143,7 +174,12 @@ const usePlayerStore = create((set) => ({
                 coverArt: song.coverArt,
                 duration: song.duration,
             })
-        })
+        }).catch(() => null);
+
+        if (!res?.ok) {
+            get().showMessage(res?.status === 401 ? 'Log in to save songs.' : "Couldn't save this song. Try again.");
+            return;
+        }
         const data = await res.json();
 
         if(data.action === "added") {
@@ -163,14 +199,16 @@ const usePlayerStore = create((set) => ({
     fetchSongs: async () => {
         try {
             const res = await fetch('/api/like');
+            if (!res.ok) throw new Error(res.status);
             const data = await res.json();
-            
+
+
             const dict = {};
             data.forEach(song => {
                 dict[song.vidId] = song;
             });
 
-            set({ likedSongs: dict })
+            set({ likedSongs: dict, likesLoaded: true })
         } catch (error) {
             console.log(`Error while fetchSongs: ${error}`);
         }

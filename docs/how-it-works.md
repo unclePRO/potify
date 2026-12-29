@@ -37,16 +37,21 @@ Results come from YouTube through `yt-search`. Videos over 20 minutes, karaoke, 
 
 Google login through NextAuth. The email has to be in `ALLOWED_EMAILS`, and the server checks it again on every request. Liked songs are in MongoDB, in the `liked_songs` collection.
 
+## The player bar
+
+On a computer the whole bar is the progress bar. It fills with crimson from left to right, and a click or drag on any empty part jumps there. Volume, the sidebar and the queue panel are remembered in your browser.
+
 ## Where things are
 
 ```
 potify/
 ├── src/
 │   ├── app/            pages, and the API in app/api/
-│   ├── components/     layout/, player/, home/, ui/
+│   ├── components/     layout/, player/, home/, ui/ (shared pieces)
 │   ├── services/       ytdlp.js (downloads), search.js
 │   ├── lib/            login check, database, cache cleanup
 │   └── store/          usePlayerStore.js: song, queue, likes
+│                       useSettingsStore.js: volume, sidebar, queue open or not
 ├── public/             images and icons
 ├── docs/               these pages
 ├── bin/                yt-dlp.exe on Windows, not in git
@@ -59,4 +64,7 @@ potify/
 | What search leaves out | `src/services/search.js` |
 | Queue, next and previous | `src/store/usePlayerStore.js` |
 | The player | `src/components/player/AudioPlayer.js` |
+| Colors, fonts and animations | `src/app/globals.css` |
+| The rows in a list | `src/components/ui/SongList.js` |
+| Icons | `src/components/ui/Icon.js` |
 | Who gets in | `src/lib/allowedEmails.js` |

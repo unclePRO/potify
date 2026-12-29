@@ -9,8 +9,8 @@
 | --- | --- | --- |
 | Done | Clean up | Queue order, crashes, same line endings everywhere |
 | Done | Foundation | Safe downloads, seeking, clear errors, allowed emails, security updates |
-| Next | Design | New look for every screen, on phone and desktop |
-| | Player | Better queue, shuffle, loop, volume, lock screen controls |
+| Done | Design | New look for every screen, on phone and desktop, volume |
+| Next | Player | Better queue, shuffle, loop, equal loudness, lock screen controls |
 | | Library | Playlists, recently played, your own music files |
 | | Discover | Lyrics, recommendations, YouTube player as a backup |
 | | Finish | Install on phone, offline songs, smooth animations |

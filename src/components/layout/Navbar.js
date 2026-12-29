@@ -1,97 +1,61 @@
 'use client'
-import React, { useEffect, useState } from 'react'
+import React, { Suspense, useState } from 'react'
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { signIn, signOut, useSession } from "next-auth/react";
+import usePlayerStore from '@/store/usePlayerStore';
+import SearchBox from '../ui/SearchBox';
 
 const Navbar = () => {
   const { data: session } = useSession();
-  const [searchQuery, setSearchQuery] = useState('');
-  const router = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const setPanelOpen = usePlayerStore((state) => state.setPanelOpen);
 
-  //debouncing 
-  useEffect(() => {
-    if (searchQuery.trim() === '') return;
-    
-    const delayBounce = setTimeout(() => {
-      router.push(`/search?q=${encodeURIComponent(searchQuery)}`);
-    }, 600);
-
-    return () => clearTimeout(delayBounce);
-  }, [searchQuery, router]);
+  const name = session?.user?.name || 'You';
 
   return (
-    <header className="w-full h-16 z-50 flex items-center px-6 bg-potify-void border-b border-potify-hover">
-        
+    <header className="shrink-0 h-16 md:h-18 flex items-center justify-between gap-6 px-4 md:px-6">
+
         {/* LOGO */}
-        <Link
-        href={"/"}
-        className='flex-1 flex justify-start'
-         >
-          <Image 
-            src="/potifywithtext.png"
-            alt="Potify Logo"
-            width={80}
-            height={12}
-            priority
-            className="h-12 hidden md:flex rounded-full pt-0.5 w-auto justify-start"
-          />
-          <Image 
-            src="/potifylogo.png"
-            alt="Potify Logo"
-            width={80}
-            height={12}
-            priority
-            className="h-12 md:hidden rounded-full pt-0.5 w-auto justify-start"
-          />
+        <Link href={"/"} onClick={() => setPanelOpen(false)} className='md:flex-1 flex items-center gap-2.5 font-title font-extrabold text-2xl'>
+          <Image src="/logo.png" alt="" width={42} height={42} priority className='w-9.5 h-9.5 md:w-10.5 md:h-10.5'/>
+          Potify
         </Link>
 
-        {/* SEARCH */}
-
-        <div className="flex flex-1 w-full max-w-md items-center px-4 py-2 rounded-full text-center bg-potify-surface border border-potify-hover text-potify-text">
-          <Image
-            src="/searchIcon.png"
-            alt="Search Icon"
-            width={20}
-            height={20}
-            className='h-auto'
-            />
-          <input 
-            type='text'
-            placeholder='Search'
-            className='bg-transparent outline-none w-full text-center'
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                if (searchQuery.trim() !== '') {
-                  router.push(`/search?q=${encodeURIComponent(searchQuery)}`);
-                }
-              }
-            }}
-            />
-        </div>
+        {/* SEARCH, on phone its on the search page */}
+        {session && (
+          <Suspense>
+            <SearchBox className='hidden md:block w-full max-w-130'/>
+          </Suspense>
+        )}
 
         {/* LOGIN */}
-        <div className='flex-1 flex justify-end'>
+        <div className='relative md:flex-1 flex justify-end'>
           {session ? (
-            <div className="flex items-center gap-3">
-              <Image 
-                src={session.user.image} 
-                alt="Profile" 
-                width={20}
-                height={20}
-                className="w-8 h-8 rounded-full hidden md:flex" />
-              <button 
-                onClick={() => signOut()} 
-                className='text-xs md:text-base bg-white text-black px-3 py-2 rounded-full cursor-pointer'
-                >Log out</button>
-            </div>
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label='Account'
+              aria-expanded={menuOpen}
+              className='h-11 p-1 md:pr-4 flex items-center gap-2.5 rounded-lg bg-potify-surface font-semibold text-[15px]'
+            >
+              <span className='w-9 h-9 grid place-items-center rounded-md bg-potify-brown text-white font-title font-bold'>{name[0].toUpperCase()}</span>
+              <span className='hidden md:block max-w-40 truncate'>{name.split(' ')[0]}</span>
+            </button>
           ) : (
-            <button onClick={() => signIn('google')} className="text-xs md:text-base bg-white text-black px-4 py-2 rounded-full cursor-pointer">
+            <button onClick={() => signIn('google')} className='h-11 px-5 rounded-lg bg-potify-crimson text-white font-title font-bold transition hover:brightness-110'>
               Log in
             </button>
+          )}
+
+          {menuOpen && session && (
+            <>
+              {/* click anywhere else to close */}
+              <div onClick={() => setMenuOpen(false)} className='fixed inset-0 z-40'></div>
+              <div className='absolute right-0 top-13 z-50 w-60 p-1.5 rounded-xl bg-potify-hover shadow-xl'>
+                <p className='px-3 py-2 truncate text-[13px] text-potify-muted'>{session.user.email}</p>
+                <button onClick={() => signOut()} className='w-full h-11 px-3 rounded-lg text-left text-[15px] font-semibold hover:bg-potify-surface'>Log out</button>
+              </div>
+            </>
           )}
         </div>
     </header>

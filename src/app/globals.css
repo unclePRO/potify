@@ -2,58 +2,76 @@
 
 @theme {
   /* The Poti-fy Dark Brown Palette */
-  --color-potify-void: #1A0F0A;       /* Deepest background */
-  --color-potify-surface: #2A1A14;    /* Floating panels */
-  --color-potify-hover: #4A3025;      /* Highlights/Borders */
-  
-  /* The Vibrant Accent */
-  --color-potify-accent: #F5A623;     /* Golden Amber for buttons */
-  --color-potify-accent-dim: #D98E1C; /* Slightly darker for hover */
+  --color-potify-void: #22120A;       /* Deepest background */
+  --color-potify-surface: #3A2115;    /* Floating panels */
+  --color-potify-hover: #54311F;      /* Highlights/Borders */
+  --color-potify-brown: #84462D;      /* Logo brown */
+
+  /* Crimson, mostly means playing */
+  --color-potify-crimson: #D0103A;    /* Main buttons */
+  --color-potify-playing: #8E1733;    /* Behind the song thats playing */
+  --color-potify-hot: #FF4D6A;        /* Small icons and text, readable on brown */
 
   /* Text Colors */
   --color-potify-text: #F4EFEA;       /* Cream primary text */
-  --color-potify-muted: #A8988D;      /* Tan secondary text */
+  --color-potify-muted: #C4B4A8;      /* Tan secondary text */
 
-  /* Animation text*/
-  --animate-shimmer: shimmer 3s linear infinite;
-  @keyframes shimmer {
-    0% { background-position: 200% center; }
-    100% { background-position: 200% center; }
+  /* Fonts, loaded in layout.js */
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-title: var(--font-gabarito), system-ui, sans-serif;
+
+  /* Animations */
+  --animate-disc: spin 7s linear infinite;
+  --animate-equalizer: equalizer 0.8s ease-in-out infinite alternate;
+  @keyframes equalizer {
+    from { transform: scaleY(0.25); }
+    to { transform: scaleY(1); }
   }
 }
 
-/* Firefox Scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-potify-hover) var(--color-potify-void);
+  scrollbar-color: var(--color-potify-hover) transparent;
 }
 
-/* Chrome, Edge, and Safari Scrollbar */
-::-webkit-scrollbar {
-  width: 10px; /* Makes the scrollbar slightly thinner and sleeker */
+button:not(:disabled), a {
+  cursor: pointer;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--color-potify-void); /* The track matches your deepest background */
+:focus-visible {
+  outline: 2px solid var(--color-potify-text);
+  outline-offset: 2px;
 }
 
-::-webkit-scrollbar-thumb {
-  background-color: var(--color-potify-hover); /* The draggable handle is a lighter brown */
-  border-radius: 9999px; /* Gives the handle perfectly rounded pill-like edges */
-  border: 2px solid var(--color-potify-void); /* Adds a small gap around the handle */
+/* sliders: thin line, small square handle */
+.slider {
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--slider-color, var(--color-potify-text)) var(--filled, 0%), var(--color-potify-hover) var(--filled, 0%));
+  cursor: pointer;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-potify-accent-dim); /* Turns subtle amber when you hover over it! */
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--color-potify-text);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--color-potify-text);
+}
+
+/* for people who turned animations off in their system */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
-}
-
-body {
-  font-family: Arial, Helvetica, sans-serif;
 }

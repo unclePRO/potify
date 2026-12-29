@@ -1,35 +1,26 @@
-import usePlayerStore from '@/store/usePlayerStore'
-import Image from 'next/image'
+'use client'
 import React from 'react'
+import usePlayerStore from '@/store/usePlayerStore'
+import Cover from './Cover';
+import Icon from './Icon';
 
-const SongCard = ({ song }) => {
-  const { playSong } = usePlayerStore();
+const SongCard = ({ song, onPlay }) => {
+  const playSong = usePlayerStore((state) => state.playSong);
 
   return (
-    <div 
-      className='group w-30 h-54 rounded object-cover shrink-0'>
-          <div className='grid place-items-center mb-1'>
-              <Image
-                  src={song.coverArt || '/song-cover.png'}
-                  alt='thumbnail'
-                  width={120}
-                  height={120}
-                  priority
-                  className='col-start-1 row-start-1 w-30 h-30 group-hover:opacity-50 opacity-100 object-cover transition transition-all duration-300 rounded'
-              />
-              <button onClick={() => playSong(song)}
-                  className='z-10 col-start-1 row-start-1'>
-                  <Image
-                      src={'/play-button.png'}
-                      alt='play'
-                      width={10}
-                      height={10}
-                      className='h-10 w-10 group-hover:opacity-100 opacity-0 transition transition-all duration-300'/>
-              </button>
-          </div>
-          <p className='truncate text-[15px]'>{song.title}</p>
-          <p className='truncate text-[13px] opacity-50'>{song.artist}</p>
-    </div>
+    <button
+      onClick={() => onPlay ? onPlay() : playSong(song)}
+      className='group w-34 md:w-full shrink-0 min-w-0 text-left'
+    >
+      <div className='relative mb-2'>
+        <Cover src={song.coverArt} size={300} className='w-full aspect-square rounded-lg'/>
+        <span className='absolute right-2 bottom-2 w-10 h-10 grid place-items-center rounded-lg bg-potify-text text-potify-void opacity-0 transition group-hover:opacity-100'>
+          <Icon name='play' size={18}/>
+        </span>
+      </div>
+      <p className='truncate text-[15px] font-semibold'>{song.title}</p>
+      <p className='truncate text-[13px] text-potify-muted'>{song.artist}</p>
+    </button>
   )
 }
 

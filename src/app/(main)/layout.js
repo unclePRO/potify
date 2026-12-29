@@ -1,7 +1,3 @@
-export default function RootLayout({ children }) {
-  return (
-
-        <main>{children}</main>
-
-  )
+export default function MainLayout({ children }) {
+  return children
 }

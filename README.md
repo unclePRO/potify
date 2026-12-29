@@ -16,15 +16,18 @@
 
 Potify is a self-hosted music player that works in the browser. Search for a song, play it, and it stays saved on your disk, so the next play is instant.
 
+<img alt="Potify on a computer" src="docs/images/desktop.png" width="76%"> <img alt="Potify on a phone" src="docs/images/phone.png" width="21.9%">
+
 ## What you get
 
 - Search and play, with seeking even while a song is still downloading
 - Every song you play is saved on disk, up to a size you choose
-- A queue, and music that keeps playing while you move around the app
+- A queue you can see and change, and music that keeps playing while you move around
+- One design for phone and computer
 - Liked songs, saved to your account
 - Google login, only for the emails you allow
 
-Playlists, lyrics and a new design are on the way. See the [roadmap](docs/roadmap.md).
+Playlists and lyrics are on the way. See the [roadmap](docs/roadmap.md).
 
 ## Run it
 

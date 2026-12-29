@@ -1,8 +1,6 @@
 'use client'
-import Image from 'next/image';
 import React from 'react'
-import Button from '../ui/Button';
-import usePlayerStore from '@/store/usePlayerStore';
+import { signIn } from 'next-auth/react';
 import SongCard from '../ui/SongCard';
 
 export const favoriteSongs = [
@@ -43,21 +41,21 @@ export const favoriteSongs = [
     coverArt: "https://tse2.mm.bing.net/th?q=Evanescence+Fallen+album+cover&w=500&h=500&c=7",
   }
 ];
-const LandingPage = () => {
-    const { playSong, likedSongs, toggleLike, fetchSongs } = usePlayerStore();
 
+const LandingPage = () => {
     return (
-        <div className='flex-1 h-full mt-5 ml-5 mr-5 overflow-hidden'>
-            <div className='flex-col w-full h-1/3'>
-                <h1 className='text-[25px] font-bold mb-3'>Favorites</h1>
-                <div className='flex gap-10 overflow overflow-x-auto'>
-                  {favoriteSongs.map(song => (
-                      <SongCard
-                        key={song.vidId}
-                        song={song}
-                      />
-                  ))}
-              </div>
+        <div className='px-4 pt-6 pb-8 md:px-7 md:pt-12'>
+            <h1 className='max-w-xl font-title font-extrabold text-4xl md:text-6xl text-balance'>Your own music player</h1>
+            <p className='mt-4 max-w-md md:text-lg text-potify-muted'>Search, play and keep the songs you like. Potify is still being built, so only invited people can log in.</p>
+            <button onClick={() => signIn('google')} className='mt-6 h-12 px-7 rounded-lg bg-potify-crimson text-white font-title font-bold text-[17px] transition hover:brightness-110'>
+                Log in with Google
+            </button>
+
+            <h2 className='mt-12 mb-3 font-title font-bold text-[21px] md:text-2xl'>Favorites</h2>
+            <div className='flex md:grid md:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-3 md:gap-5 -mx-4 px-4 md:mx-0 md:px-0 overflow-x-auto [scrollbar-width:none]'>
+                {favoriteSongs.map((song) => (
+                    <SongCard key={song.vidId} song={song}/>
+                ))}
             </div>
         </div>
     )

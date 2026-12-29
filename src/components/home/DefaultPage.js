@@ -1,70 +1,51 @@
 'use client'
-import SongCard from '@/components/ui/SongCard'
+import React from 'react'
 import usePlayerStore from '@/store/usePlayerStore'
-import { useSession } from 'next-auth/react'
-import Link from 'next/link'
-import React, { useEffect, useState } from 'react'
-
-
-const recentSongs = [
-  
-]
-
-const recentPlaylists = [
-  
-]
+import { getListLength } from '@/lib/time';
+import Icon from '../ui/Icon';
+import SongCard from '../ui/SongCard'
 
 const HomePage = () => {
-  const { status } = useSession();
-  const { likedSongs, fetchSongs } = usePlayerStore();
+  const { likedSongs, likesLoaded, setQueue } = usePlayerStore();
 
-  useEffect(() => {
-    if (status === "authenticated") fetchSongs();
-  }, [fetchSongs, status]);
+  const songs = Object.values(likedSongs);
+  const newestFirst = [...songs].reverse();
+
+  const details = !likesLoaded ? 'Loading...'
+    : songs.length === 0 ? 'Press the heart on a song to add it'
+    : `${songs.length} ${songs.length === 1 ? 'song' : 'songs'}, ${getListLength(songs)}`;
 
   return (
-    <div className='flex-1 h-full mt-5 ml-5 mr-5'>
-      <div className='flex-col w-full h-1/3'>
-        <Link href={"/liked"}>
-          <h1 className='font-sans antialiased text-xl font-bold tracking-wide'>Liked Songs <span className="text-xl leading-none">→</span></h1>
-        </Link>
+    <div className='px-4 pt-1 pb-6 md:px-7 md:pt-2'>
+      <h1 className='sr-only'>Home</h1>
 
-        <div className='flex h-50 gap-4 overflow overflow-x-auto no-scrollbar'>
-          {Object.values(likedSongs).slice(0, 5).map((song) => (
-            <SongCard
-            key={song.vidId}
-            song={song}
-            />
-          ))}
-        </div>
-      </div>
+      {/* plays liked songs directly */}
+      <button
+        onClick={() => setQueue(songs)}
+        disabled={songs.length === 0}
+        aria-label='Play liked songs'
+        className='w-full md:w-105 h-20 md:h-24 pr-4 flex items-center gap-4 rounded-xl overflow-hidden bg-potify-brown text-white text-left transition enabled:hover:brightness-110'
+      >
+        <span className='shrink-0 h-full aspect-square grid place-items-center bg-potify-crimson'><Icon name='heartFull' size={32}/></span>
+        <span className='flex-1 min-w-0'>
+          <span className='block font-title font-bold text-xl md:text-[23px]'>Liked songs</span>
+          <span className='block truncate text-sm text-white/85'>{details}</span>
+        </span>
+        {songs.length > 0 && (
+          <span className='shrink-0 w-11 h-11 grid place-items-center rounded-lg bg-potify-text text-potify-void'><Icon name='play' size={20}/></span>
+        )}
+      </button>
 
-      <div className='flex-col w-full h-1/3'>
-        <h1 className='font-sans antialiased text-xl font-bold tracking-wide'>Recents</h1>
-
-        <div className='flex h-40 gap-4'>
-          {recentSongs.map((song) => (
-            <SongCard
-              key={song.vidId}
-              song={song}
-            />
-          ))}
-        </div>
-      </div>
-
-      <div className='flex-col w-full h-1/3'>
-        <h1 className='font-sans antialiased text-xl font-bold tracking-wide'>Recent Playlists</h1>
-
-        <div className='flex h-40 gap-4'>
-          {recentPlaylists.map((playlist) => (
-            <SongCard
-              key={playlist.id}
-              song={playlist}
-            />
-          ))}
-        </div>
-      </div>
-      
+      {songs.length > 0 && (
+        <>
+          <h2 className='mt-7 mb-3 font-title font-bold text-[21px] md:text-2xl'>Recently liked</h2>
+          <div className='flex md:grid md:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-3 md:gap-5 -mx-4 px-4 md:mx-0 md:px-0 overflow-x-auto [scrollbar-width:none]'>
+            {newestFirst.slice(0, 12).map((song, index) => (
+              <SongCard key={song.vidId} song={song} onPlay={() => setQueue(newestFirst, index)}/>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   )
 }

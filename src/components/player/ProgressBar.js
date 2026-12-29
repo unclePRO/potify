@@ -1,30 +1,28 @@
 import React from 'react'
+import { formatTime } from '@/lib/time';
 
 const ProgressBar = ({ PBcurrentTime, PBduration, onScrub }) => {
-  const safeDuration = PBduration === Infinity || !PBduration ? 999 : PBduration;
-  const progressPercent = safeDuration > 0 ? (PBcurrentTime / safeDuration) * 100 : 0;
+  const progressPercent = PBduration > 0 ? (PBcurrentTime / PBduration) * 100 : 0;
 
   return (
-    <div className="relative w-full">
-      <div className='bg-neutral-600 h-0.5 w-full rounded-full'>
-        <div
-          className='h-full bg-stone-200'
-          style={{ width: `${progressPercent}%`}}
-          ></div>
-      </div>
-
-      {/* invisible slider on top of the bar, taller so its easy to grab */}
+    <div className="w-full">
       <input
         type='range'
         min={0}
-        max={safeDuration}
+        max={PBduration || 1}
         step='any'
         value={PBcurrentTime}
         onChange={onScrub}
-        disabled={!PBduration || PBduration === Infinity}
+        disabled={!PBduration}
         aria-label='Seek'
-        className='absolute left-0 -top-2 w-full h-4.5 opacity-0 cursor-pointer disabled:cursor-default'
+        aria-valuetext={formatTime(PBcurrentTime)}
+        className='slider block w-full'
+        style={{ '--filled': `${progressPercent}%`, '--slider-color': '#EB1B45' }}
       />
+      <div className='flex justify-between mt-3 text-[13px] text-potify-muted tabular-nums'>
+        <span>{formatTime(PBcurrentTime)}</span>
+        <span>{formatTime(PBduration)}</span>
+      </div>
     </div>
   )
 }

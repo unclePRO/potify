@@ -1,5 +1,6 @@
 'use client'
 import React from 'react'
+import Link from 'next/link'
 import usePlayerStore from '@/store/usePlayerStore'
 import { getListLength } from '@/lib/time';
 import Icon from '../ui/Icon';
@@ -19,22 +20,25 @@ const HomePage = () => {
     <div className='px-4 pt-1 pb-6 md:px-7 md:pt-2'>
       <h1 className='sr-only'>Home</h1>
 
-      {/* plays liked songs directly */}
-      <button
-        onClick={() => setQueue(songs)}
-        disabled={songs.length === 0}
-        aria-label='Play liked songs'
-        className='w-full md:w-105 h-20 md:h-24 pr-4 flex items-center gap-4 rounded-xl overflow-hidden bg-potify-brown text-white text-left transition enabled:hover:brightness-110'
-      >
+      {/* tile opens the page, play button plays them directly */}
+      <div className='relative w-full md:w-105 h-20 md:h-24 pr-4 flex items-center gap-4 rounded-xl overflow-hidden bg-potify-brown text-white transition hover:brightness-110'>
         <span className='shrink-0 h-full aspect-square grid place-items-center bg-potify-crimson'><Icon name='heartFull' size={32}/></span>
         <span className='flex-1 min-w-0'>
-          <span className='block font-title font-bold text-xl md:text-[23px]'>Liked songs</span>
+          {/* after:inset-0 makes the whole tile clickable */}
+          <Link href='/liked' className='block font-title font-bold text-xl md:text-[23px] after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 after:-outline-offset-2'>Liked songs</Link>
           <span className='block truncate text-sm text-white/85'>{details}</span>
         </span>
         {songs.length > 0 && (
-          <span className='shrink-0 w-11 h-11 grid place-items-center rounded-lg bg-potify-text text-potify-void'><Icon name='play' size={20}/></span>
+          <button
+            onClick={() => setQueue(songs)}
+            aria-label='Play liked songs'
+            title='Play'
+            className='relative shrink-0 w-11 h-11 grid place-items-center rounded-lg bg-potify-text text-potify-void transition hover:scale-105 active:scale-95'
+          >
+            <Icon name='play' size={20}/>
+          </button>
         )}
-      </button>
+      </div>
 
       {songs.length > 0 && (
         <>

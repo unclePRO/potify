@@ -17,7 +17,7 @@ const Navbar = () => {
     <header className="shrink-0 h-16 md:h-18 flex items-center justify-between gap-6 px-4 md:px-6">
 
         {/* LOGO */}
-        <Link href={"/"} onClick={() => setPanelOpen(false)} className='md:flex-1 flex items-center gap-2.5 font-title font-extrabold text-2xl'>
+        <Link href={"/"} onClick={() => setPanelOpen(false)} className='md:flex-1 min-w-fit flex items-center gap-2.5 font-title font-extrabold text-2xl'>
           <Image src="/logo.png" alt="" width={42} height={42} priority className='w-9.5 h-9.5 md:w-10.5 md:h-10.5'/>
           Potify
         </Link>
@@ -30,7 +30,7 @@ const Navbar = () => {
         )}
 
         {/* LOGIN */}
-        <div className='relative md:flex-1 flex justify-end'>
+        <div className='relative md:flex-1 min-w-fit flex justify-end'>
           {session ? (
             <button
               onClick={() => setMenuOpen(!menuOpen)}

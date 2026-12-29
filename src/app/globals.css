@@ -68,6 +68,38 @@ button:not(:disabled), a {
   background: var(--color-potify-text);
 }
 
+/* desktop seek bar: thin line on top of the player, circle shows on hover */
+.slider-crimson {
+  --slider-color: #EB1B45;
+}
+
+.slider-line {
+  height: 16px; /* easy to grab, the line inside is thinner */
+  background: linear-gradient(to right, var(--slider-color) calc(7px + (100% - 14px) * var(--part, 0)), var(--color-potify-hover) 0) center / 100% 4px no-repeat;
+}
+
+.slider-line:hover, .slider-line:active, .slider-line:focus-visible {
+  background-size: 100% 6px;
+}
+
+.slider-line::-webkit-slider-thumb {
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.slider-line::-moz-range-thumb {
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.slider-line:enabled:is(:hover, :active, :focus-visible)::-webkit-slider-thumb {
+  opacity: 1;
+}
+
+.slider-line:enabled:is(:hover, :active, :focus-visible)::-moz-range-thumb {
+  opacity: 1;
+}
+
 /* for people who turned animations off in their system */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

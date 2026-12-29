@@ -23,15 +23,6 @@ const ListCover = ({ songs }) => {
   )
 }
 
-const shuffle = (songs) => {
-  const mixed = [...songs];
-  for (let i = mixed.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [mixed[i], mixed[j]] = [mixed[j], mixed[i]];
-  }
-  return mixed;
-}
-
 // small tick for songs that are already on disk
 const SavedTick = () => (
   <span role='img' aria-label='Saved on disk' title='Saved on disk, plays instantly' className='shrink-0 w-3.5 h-3.5 grid place-items-center rounded-full bg-potify-text text-potify-void'>
@@ -39,18 +30,27 @@ const SavedTick = () => (
   </span>
 )
 
+// hover on a song: cover gets darker and a play button shows on it
+const HoverCover = ({ song, isCurrent }) => {
+  const isPlaying = usePlayerStore((state) => state.isPlaying);
+
+  return (
+    <span className='relative shrink-0 rounded-md overflow-hidden bg-black'>
+      <Cover src={song.coverArt} size={100} className='w-12.5 h-12.5 md:w-11.5 md:h-11.5 transition duration-300 group-hover:opacity-40'/>
+      <span className='absolute inset-0 grid place-items-center opacity-0 scale-75 transition duration-300 group-hover:opacity-100 group-hover:scale-100'>
+        <Icon name={isCurrent && isPlaying ? 'pause' : 'play'} size={22}/>
+      </span>
+    </span>
+  )
+}
+
 const SongList = ({ listName, songsList, isSearch = false }) => {
-    const { addToQueue, setQueue, togglePlay, showMessage } = usePlayerStore.getState();
+    const { addToQueue, setQueue, togglePlay } = usePlayerStore.getState();
     const currentVidId = usePlayerStore((state) => state.currentSong?.vidId);
 
     const handlePlay = (song, index) => {
         if (song.vidId === currentVidId) togglePlay();
         else setQueue(songsList, index);
-    }
-
-    const handleAddToQueue = (song) => {
-        addToQueue(song);
-        showMessage('Added to queue');
     }
 
     return (
@@ -82,10 +82,10 @@ const SongList = ({ listName, songsList, isSearch = false }) => {
                 return (
                     <div
                         key={song.vidId}
-                        className={`${columns} flex items-center rounded-lg -mx-2 md:mx-0 ${isCurrent ? 'bg-potify-playing' : 'hover:bg-potify-surface'}`}
+                        className={`group ${columns} flex items-center rounded-lg -mx-2 md:mx-0 ${isCurrent ? 'bg-potify-playing' : 'hover:bg-potify-surface'}`}
                     >
                         <button onClick={() => handlePlay(song, index)} aria-label={`Play ${song.title}`} className='flex-1 min-w-0 flex items-center gap-3 p-2 text-left'>
-                            <Cover src={song.coverArt} size={100} className='w-12.5 h-12.5 md:w-11.5 md:h-11.5 rounded-md'/>
+                            <HoverCover song={song} isCurrent={isCurrent}/>
                             <span className='min-w-0'>
                                 <span className='flex items-center gap-2.5'>
                                     <span className='truncate font-semibold'>{song.title}</span>
@@ -102,7 +102,7 @@ const SongList = ({ listName, songsList, isSearch = false }) => {
                         <p className={`hidden md:block text-right text-[15px] tabular-nums ${isCurrent ? '' : 'text-potify-muted'}`}>{song.duration}</p>
                         <div className='shrink-0 flex justify-end'>
                             <button
-                                onClick={() => handleAddToQueue(song)}
+                                onClick={() => addToQueue(song)}
                                 aria-label={`Add ${song.title} to queue`}
                                 title='Add to queue'
                                 className={`shrink-0 w-11 h-11 grid place-items-center rounded-lg transition hover:text-potify-text active:scale-90 ${isCurrent ? 'text-potify-text' : 'text-potify-muted'}`}
@@ -118,15 +118,15 @@ const SongList = ({ listName, songsList, isSearch = false }) => {
 }
 
 const ListButtons = ({ songsList }) => {
-    const setQueue = usePlayerStore((state) => state.setQueue);
+    const { playAll, playShuffled } = usePlayerStore.getState();
     const style = 'flex-1 md:flex-none h-12 px-6 flex items-center justify-center gap-2 rounded-lg font-title font-bold text-[17px] transition hover:brightness-110 active:scale-98';
 
     return (
         <>
-            <button onClick={() => setQueue(songsList)} className={`${style} bg-potify-crimson text-white`}>
+            <button onClick={() => playAll(songsList)} className={`${style} bg-potify-crimson text-white`}>
                 <Icon name='play' size={18}/> Play all
             </button>
-            <button onClick={() => setQueue(shuffle(songsList))} className={`${style} bg-potify-surface`}>
+            <button onClick={() => playShuffled(songsList)} className={`${style} bg-potify-surface`}>
                 <Icon name='shuffle' size={20}/> Shuffle
             </button>
         </>

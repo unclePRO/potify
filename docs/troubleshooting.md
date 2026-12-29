@@ -24,6 +24,14 @@ yt-dlp -f "ba[ext=m4a]" --js-runtimes node "https://www.youtube.com/watch?v=i3MK
 
 If this fails too, the problem is not in Potify.
 
+## A song was skipped
+
+YouTube does not have it anymore, or it is blocked in your country. Search for another upload of the same song.
+
+## Some songs are still quiet
+
+Check that `ffmpeg -version` works, then play the song again. On iPhone all songs keep their own loudness.
+
 ## Google says access denied
 
 Your email is not in `ALLOWED_EMAILS`, or the app was not restarted after you added it.

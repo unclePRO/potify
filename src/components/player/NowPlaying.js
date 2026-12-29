@@ -7,18 +7,20 @@ import Icon from '../ui/Icon';
 import LikeButton from '../ui/LikeButton';
 import PlayButton from '../ui/PlayButton';
 import QueueList from '../ui/QueueList';
+import { formatTime } from '@/lib/time';
 import ProgressBar from './ProgressBar';
+import { LoopButton, ShuffleButton } from './ShuffleLoop';
 
 const iconButton = 'w-11 h-11 grid place-items-center rounded-lg transition active:scale-90';
 
 // big view of the song: full screen on phone, over the page on desktop
-const NowPlaying = ({ song, currentTime, duration, onScrub }) => {
+const NowPlaying = ({ song, currentTime, duration, onSeek, dragTime, onDrag }) => {
   const { sidebarOpen, queueOpen } = useSettingsStore();
   const { setPanelOpen, playNext, playPrev } = usePlayerStore.getState();
   const [showQueue, setShowQueue] = useState(false); // phone only, desktop has its own panel
 
   // desktop: fits between the sidebar and the queue
-  const place = `md:top-18 md:bottom-18 ${sidebarOpen ? 'md:left-62' : 'md:left-18.5'} ${queueOpen ? 'md:right-91' : 'md:right-0'}`;
+  const place = `md:top-18 md:bottom-16 ${sidebarOpen ? 'md:left-62' : 'md:left-18.5'} ${queueOpen ? 'md:right-91' : 'md:right-0'}`;
 
   return (
     <section aria-label='Now playing' className={`fixed inset-0 z-30 ${place} flex flex-col overflow-y-auto bg-potify-void px-6 pt-3 pb-6 md:px-8 md:pt-1`}>
@@ -53,13 +55,19 @@ const NowPlaying = ({ song, currentTime, duration, onScrub }) => {
           </div>
 
           <div className='md:hidden'>
-            <ProgressBar PBcurrentTime={currentTime} PBduration={duration} onScrub={onScrub}/>
+            <ProgressBar currentTime={currentTime} duration={duration} onSeek={onSeek} onDrag={onDrag}/>
+            <div className='flex justify-between mt-3 text-[13px] text-potify-muted tabular-nums'>
+              <span>{formatTime(dragTime ?? currentTime)}</span>
+              <span>{formatTime(duration)}</span>
+            </div>
           </div>
 
-          <div className='md:hidden flex items-center justify-center gap-8'>
+          <div className='md:hidden flex items-center justify-between -mx-2.5'>
+            <ShuffleButton/>
             <button onClick={playPrev} aria-label='Previous song' className={iconButton}><Icon name='prev' size={26}/></button>
             <PlayButton size={26} className='w-14.5 h-14.5 rounded-xl bg-potify-crimson text-white'/>
             <button onClick={playNext} aria-label='Next song' className={iconButton}><Icon name='next' size={26}/></button>
+            <LoopButton/>
           </div>
         </div>
       )}

@@ -66,7 +66,7 @@ export async function GET(req) {
     // play from ytdlp, while its downloading
     const download = downloadSong(vidId);
     const started = await waitForStart(download);
-    if (!started) return Response.json({ error: 'Could not get this song from YouTube' }, { status: 502 });
+    if (!started) return Response.json({ error: 'Could not get this song from YouTube', isGone: download.isGone }, { status: 502 });
 
     if (download.totalSize) {
         return sendSong(req, download.totalSize, (start, end) => Readable.from(readWhileDownloading(download, start, end)));

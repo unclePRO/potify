@@ -12,6 +12,8 @@ const lines = {
   queue: <path d="M4 6h16M4 12h16M4 18h10"/>,
   addToQueue: <><path d="M4 6h16M4 12h16M4 18h7"/><path d="M15 15.5v6l5-3Z" fill="currentColor"/></>,
   shuffle: <path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.7 0 2.9-1.1 3.9-2.6M13.6 9.6C14.6 8.1 15.8 7 17.5 7H21M18.5 4 21.5 7l-3 3M18.5 14l3 3-3 3"/>,
+  loop: <path d="M4 12V9.5A3.5 3.5 0 0 1 7.5 6H19M16 3l3 3-3 3M20 12v2.5a3.5 3.5 0 0 1-3.5 3.5H5M8 21l-3-3 3-3"/>,
+  loopOne: <><path d="M4 12V9.5A3.5 3.5 0 0 1 7.5 6H19M16 3l3 3-3 3M20 12v2.5a3.5 3.5 0 0 1-3.5 3.5H5M8 21l-3-3 3-3"/><path d="m11 10.5 1.5-1v5" strokeWidth={1.8}/></>,
   close: <path d="m6 6 12 12M18 6 6 18"/>,
   down: <path d="m5 9 7 7 7-7"/>,
   check: <path d="m5 12.5 4.5 4.5L19 7.5"/>,

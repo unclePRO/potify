@@ -20,7 +20,10 @@ export async function enforceCacheLimit() {
         const isDownloading = (filename) => filename.endsWith('.part')
             && Date.now() - fs.statSync(path.join(cacheDir, filename)).mtimeMs < 60 * 60 * 1000;
 
-        const files = fs.readdirSync(cacheDir).filter(filename => !isDownloading(filename)).map(filename => {
+        // loudness.json is there too, thats not a song
+        const isSong = (filename) => /\.(m4a|part)$/.test(filename);
+
+        const files = fs.readdirSync(cacheDir).filter(filename => isSong(filename) && !isDownloading(filename)).map(filename => {
             const filePath = path.join(cacheDir, filename);
             const stats = fs.statSync(filePath);
             return {

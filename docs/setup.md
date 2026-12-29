@@ -12,6 +12,7 @@
 | Node.js | 22 or newer |
 | MongoDB | On your computer, or a free cluster on [Atlas](https://www.mongodb.com/atlas) |
 | yt-dlp | A recent version. Old ones stop working with YouTube |
+| ffmpeg | Optional. Makes quiet songs louder |
 | Google login | An OAuth client from the [Google Cloud Console](https://console.cloud.google.com/apis/credentials) |
 
 ### yt-dlp on Linux
@@ -28,6 +29,15 @@ yt-dlp --version
 ### yt-dlp on Windows
 
 Download `yt-dlp.exe` from the [releases page](https://github.com/yt-dlp/yt-dlp/releases/latest) and put it in a folder named `bin` inside the project. Git ignores that folder.
+
+### ffmpeg
+
+Potify works without it, but quiet songs stay quiet.
+
+| | |
+| --- | --- |
+| Linux | Install `ffmpeg` from your package manager. Check it with `ffmpeg -version` |
+| Windows | Get a [build](https://www.gyan.dev/ffmpeg/builds/) and put `ffmpeg.exe` in the `bin` folder, next to `yt-dlp.exe` |
 
 ## Keys
 

@@ -1,13 +1,17 @@
-import os from 'os';
 import fs from 'fs';
 import path from 'path';
 import { spawn } from 'child_process';
 import { enforceCacheLimit } from '@/lib/cacheManager';
+import { getTool } from '@/lib/tools';
 
 const cacheDir = path.join(process.cwd(), 'songs_cache');
 const MIN_SONG_SIZE = 50000;   // smaller than this is never a real song
 const MAX_DOWNLOADS = 3;       // at the same time, so the old laptop survives
 const RETRY_AFTER = 5000;      // browser retries failed songs on its own, dont start yt-dlp again each time
+const GONE_FOR = 10 * 60 * 1000; // songs youtube doesnt have, no need to ask again and again
+
+// what youtube says when a song can never play: deleted, private, blocked in your country, 18+
+const goneErrors = /video unavailable|video is not available|private video|been removed|been terminated|in your country|confirm your age|members-only|members only/i;
 
 // songs downloading right now: vidId -> download
 // kept on global so hot reload in dev doesnt lose them (same as mongodb.js)
@@ -54,12 +58,7 @@ export function downloadSong(vidId) {
     fs.mkdirSync(cacheDir, { recursive: true });
     console.log(`Fetching ${vidId} live from YouTube`);
 
-    // os.type() and not platform(), next bakes platform() into .next and that breaks
-    // when the same folder is used on both windows and linux
-    const ytDlpPath = path.join(process.cwd(), 'bin', 'yt-dlp.exe');
-    const ytDlpCommand = os.type() === 'Windows_NT' ? ytDlpPath : 'yt-dlp';
-
-    const ytdlp = spawn(ytDlpCommand, [
+    const ytdlp = spawn(getTool('yt-dlp'), [
         '-o', '-',
         '-f', 'ba[ext=m4a]/ba/b[height<=360]/b',
         '--no-playlist',
@@ -85,6 +84,7 @@ export function downloadSong(vidId) {
         listeners: 0,
         status: 'running',  // running, done or failed
         error: '',
+        isGone: false,      // youtube doesnt have this song anymore
         savedBytes: () => writeStream.bytesWritten,
     };
     downloads.set(vidId, download);
@@ -113,8 +113,9 @@ export function downloadSong(vidId) {
             console.error(`Download failed for ${vidId}: ${error}`);
             download.error = error;
             download.status = 'failed';
+            download.isGone = goneErrors.test(error);
             fs.rmSync(tempPath, { force: true });
-            setTimeout(forget, RETRY_AFTER);
+            setTimeout(forget, download.isGone ? GONE_FOR : RETRY_AFTER);
             return;
         }
 
@@ -162,6 +163,13 @@ export async function waitForStart(download) {
         await sleep(100);
     }
     return download.status !== 'failed';
+}
+
+// waits till the song is saved, if its downloading
+export async function waitForSave(vidId, signal) {
+    while (downloads.get(vidId)?.status === 'running' && !signal.aborted) {
+        await sleep(300);
+    }
 }
 
 // reads a song while its still downloading, waits when it catches up

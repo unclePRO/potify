@@ -7,7 +7,7 @@ import Icon from '../ui/Icon';
 import SongCard from '../ui/SongCard'
 
 const HomePage = () => {
-  const { likedSongs, likesLoaded, setQueue } = usePlayerStore();
+  const { likedSongs, likesLoaded, setQueue, playAll } = usePlayerStore();
 
   const songs = Object.values(likedSongs);
   const newestFirst = [...songs].reverse();
@@ -30,7 +30,7 @@ const HomePage = () => {
         </span>
         {songs.length > 0 && (
           <button
-            onClick={() => setQueue(songs)}
+            onClick={() => playAll(songs)}
             aria-label='Play liked songs'
             title='Play'
             className='relative shrink-0 w-11 h-11 grid place-items-center rounded-lg bg-potify-text text-potify-void transition hover:scale-105 active:scale-95'

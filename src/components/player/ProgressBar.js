@@ -1,29 +1,44 @@
-import React from 'react'
+'use client'
+import React, { useState } from 'react'
 import { formatTime } from '@/lib/time';
 
-const ProgressBar = ({ PBcurrentTime, PBduration, onScrub }) => {
-  const progressPercent = PBduration > 0 ? (PBcurrentTime / PBduration) * 100 : 0;
+// slider for the song, only jumps when you let go, so dragging doesnt stutter
+// thin line on desktop (circle shows on hover), thicker on phone
+const ProgressBar = ({ currentTime, duration, onSeek, onDrag, className = '' }) => {
+  const [dragTime, setDragTime] = useState(null);
+
+  const time = dragTime ?? currentTime;
+  const percent = duration > 0 ? (time / duration) * 100 : 0;
+
+  const drag = (newTime) => {
+    setDragTime(newTime);
+    onDrag?.(newTime);
+  }
+
+  const letGo = () => {
+    if (dragTime === null) return;
+    onSeek(dragTime);
+    drag(null);
+  }
 
   return (
-    <div className="w-full">
-      <input
-        type='range'
-        min={0}
-        max={PBduration || 1}
-        step='any'
-        value={PBcurrentTime}
-        onChange={onScrub}
-        disabled={!PBduration}
-        aria-label='Seek'
-        aria-valuetext={formatTime(PBcurrentTime)}
-        className='slider block w-full'
-        style={{ '--filled': `${progressPercent}%`, '--slider-color': '#EB1B45' }}
-      />
-      <div className='flex justify-between mt-3 text-[13px] text-potify-muted tabular-nums'>
-        <span>{formatTime(PBcurrentTime)}</span>
-        <span>{formatTime(PBduration)}</span>
-      </div>
-    </div>
+    <input
+      type='range'
+      min={0}
+      max={duration || 1}
+      step='any'
+      value={time}
+      disabled={!duration}
+      onChange={(e) => drag(Number(e.target.value))}
+      onPointerUp={letGo}
+      onPointerCancel={() => drag(null)}
+      onKeyUp={letGo}
+      onBlur={letGo}
+      aria-label='Seek'
+      aria-valuetext={`${formatTime(time)} of ${formatTime(duration)}`}
+      className={`slider slider-crimson block w-full ${className}`}
+      style={{ '--filled': `${percent}%`, '--part': percent / 100 }}
+    />
   )
 }
 

@@ -22,7 +22,9 @@ Potify is a self-hosted music player that works in the browser. Search for a son
 
 - Search and play, with seeking even while a song is still downloading
 - Every song you play is saved on disk, up to a size you choose
-- A queue you can see and change, and music that keeps playing while you move around
+- A queue you can see and change, shuffle and loop
+- Quiet songs are made louder, so you do not have to touch the volume
+- Media keys, headphone buttons and lock screen controls
 - One design for phone and computer
 - Liked songs, saved to your account
 - Google login, only for the emails you allow
@@ -31,7 +33,7 @@ Playlists and lyrics are on the way. See the [roadmap](docs/roadmap.md).
 
 ## Run it
 
-You need Node.js, MongoDB and [yt-dlp](https://github.com/yt-dlp/yt-dlp).
+You need Node.js, MongoDB and [yt-dlp](https://github.com/yt-dlp/yt-dlp). With [ffmpeg](https://ffmpeg.org), quiet songs get louder too.
 
 ```bash
 git clone https://github.com/unclepro/potify.git

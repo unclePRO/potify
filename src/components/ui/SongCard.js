@@ -12,10 +12,10 @@ const SongCard = ({ song, onPlay }) => {
       onClick={() => onPlay ? onPlay() : playSong(song)}
       className='group w-34 md:w-full shrink-0 min-w-0 text-left'
     >
-      <div className='relative mb-2'>
-        <Cover src={song.coverArt} size={300} className='w-full aspect-square rounded-lg'/>
-        <span className='absolute right-2 bottom-2 w-10 h-10 grid place-items-center rounded-lg bg-potify-text text-potify-void opacity-0 transition group-hover:opacity-100'>
-          <Icon name='play' size={18}/>
+      <div className='relative mb-2 rounded-lg overflow-hidden bg-black'>
+        <Cover src={song.coverArt} size={300} className='w-full aspect-square transition duration-300 group-hover:opacity-40'/>
+        <span className='absolute inset-0 grid place-items-center opacity-0 scale-75 transition duration-300 group-hover:opacity-100 group-hover:scale-100'>
+          <Icon name='play' size={38}/>
         </span>
       </div>
       <p className='truncate text-[15px] font-semibold'>{song.title}</p>
